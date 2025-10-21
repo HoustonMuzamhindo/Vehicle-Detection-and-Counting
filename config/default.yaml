@@ -1,0 +1,39 @@
+# Default Configuration for Vehicle Detection and Counting
+
+# Output directory for processed videos and statistics
+output_dir: ./outputs
+
+# Detector settings
+detector:
+  model: yolov8n.pt  # Options: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  confidence_threshold: 0.5
+
+# Tracker settings
+tracker:
+  max_disappeared: 50  # Maximum frames before deregistering a vehicle
+  max_distance: 50     # Maximum pixel distance for matching vehicles
+
+# Counting lines configuration
+# Each line has:
+#   - name: Display name
+#   - line: Two points [[x1, y1], [x2, y2]]
+#   - direction: 'up', 'down', 'left', 'right', or 'any'
+counting_lines:
+  - name: "North Bound"
+    line: [[0, 400], [1920, 400]]
+    direction: "up"
+
+  - name: "South Bound"
+    line: [[0, 600], [1920, 600]]
+    direction: "down"
+
+# Video processing
+video:
+  skip_frames: 0  # Number of frames to skip (0 = process all)
+  display: false  # Show video during processing
+
+# Analytics
+analytics:
+  save_csv: true
+  save_json: true
+  window_size: 300  # For live analytics
